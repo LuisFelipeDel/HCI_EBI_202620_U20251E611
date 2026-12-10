@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Tu Progreso</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Barra superior con foto de perfil a la derecha -->
+    <header class="top-profile-bar">
+        <div class="profile-container">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Foto de perfil" class="profile-pic">
+        </div>
+    </header>
+
+    <!-- Barra de navegación debajo -->
+    <nav class="navbar">
+        <div class="logo">EcoTrack CO₂</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="activo">Tu progreso</a></li>
+            <li><a href="conducir.html">Conducir</a></li>
+            <li><a href="recomendaciones.html">Ver recomendaciones</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>Tu progreso ambiental</h1>
+        <p class="subtitulo">Visualiza tu huella de carbono mensual y registra tus propias acciones ecológicas.</p>
+
+        <!-- Cuerpo dividido en 2 columnas: Izquierda (Gráfico) / Derecha (Tus recomendaciones) -->
+        <div class="dashboard-split">
+            
+            <!-- Izquierda: Gráfico circular de huella de carbono -->
+            <div class="card chart-card">
+                <h3>Huella de Carbono Mensual</h3>
+                <div class="circular-chart" id="grafico-circular">
+                    <div class="chart-inner">
+                        <span id="total-co2" class="chart-value">120</span>
+                        <span class="chart-unit">kg CO₂</span>
+                    </div>
+                </div>
+                <p id="porcentaje-texto" class="chart-caption">60% del límite mensual (200 kg)</p>
+                <button type="button" class="btn-secundario" id="btn-reiniciar">Reiniciar contador</button>
+            </div>
+
+            <!-- Derecha: Lugar para hacer tus propias recomendaciones -->
+            <div class="card custom-rec-card">
+                <h3>Mis Recomendaciones</h3>
+                <p style="margin-bottom: 1rem; font-size: 0.95rem;">Agrega hábitos o recordatorios propios para reducir tus emisiones:</p>
+                
+                <form id="form-nueva-rec" class="inline-form">
+                    <input type="text" id="input-nueva-rec" placeholder="Ej. Apagar luces al salir..." required>
+                    <button type="submit" class="btn-agregar">+</button>
+                </form>
+
+                <ul id="lista-mis-recomendaciones" class="custom-rec-list">
+                    <!-- Se llena dinámicamente con JS -->
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Debajo: Botón rojo "Calcula huella" -->
+        <div class="bottom-cta-container">
+            <a href="conducir.html" class="btn-rojo btn-grande">Calcula huella</a>
+        </div>
+    </main>
+
+    <script src="jss/app.js"></script>
+</body>
+</html>
