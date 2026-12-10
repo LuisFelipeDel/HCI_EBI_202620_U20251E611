@@ -1,0 +1,336 @@
+/* Variables de la regla 60-30-10 */
+:root {
+    --color-60-blanco: #FFFFFF;
+    --color-30-verde-claro: #A8E6CF; /* 30%: Verde claro */
+    --color-30-borde: #74C69D;      /* Verde medio para bordes y gráfico */
+    --color-texto-oscuro: #1B4332;  /* Verde bosque oscuro para legibilidad */
+    --color-10-acento: #E74C3C;     /* 10%: Rojo para botones específicos */
+    --color-10-hover: #C0392B;
+    --fondo-suave: #F4FBF7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 60% Color Blanco en el fondo */
+body {
+    background-color: var(--color-60-blanco);
+    color: var(--color-texto-oscuro);
+    line-height: 1.6;
+}
+
+/* Barra superior solo con foto de persona a la derecha */
+.top-profile-bar {
+    background-color: var(--color-60-blanco);
+    padding: 0.6rem 2rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 1px solid #E8F5E9;
+}
+
+.profile-pic {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-30-borde);
+    cursor: pointer;
+}
+
+/* 30% Barra de navegación en Verde Claro */
+.navbar {
+    background-color: var(--color-30-verde-claro);
+    color: var(--color-texto-oscuro);
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--color-10-acento);
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--color-texto-oscuro);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.activo {
+    background-color: rgba(255, 255, 255, 0.55);
+    border-bottom: 2px solid var(--color-10-acento);
+}
+
+/* Contenedor Principal */
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+    color: var(--color-texto-oscuro);
+}
+
+.subtitulo {
+    color: #4A6B5D;
+    margin-bottom: 2rem;
+}
+
+/* División de 2 columnas en Tu Progreso */
+.dashboard-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .dashboard-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tarjetas y Bordes (Parte del 30%) */
+.card {
+    background-color: var(--color-60-blanco);
+    border: 2px solid var(--color-30-borde);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(116, 198, 157, 0.15);
+}
+
+.card h2, .card h3 {
+    margin-bottom: 1rem;
+    color: var(--color-texto-oscuro);
+}
+
+/* Gráfico Circular (Izquierda) */
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.circular-chart {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: conic-gradient(var(--color-30-borde) 60%, #E8F5E9 0%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem 0;
+    border: 3px solid var(--color-30-borde);
+    transition: background 0.4s ease;
+}
+
+.chart-inner {
+    width: 145px;
+    height: 145px;
+    background-color: var(--color-60-blanco);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.chart-value {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.1;
+    color: var(--color-texto-oscuro);
+}
+
+.chart-unit {
+    font-size: 0.9rem;
+    color: #4A6B5D;
+    font-weight: 600;
+}
+
+.chart-caption {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.btn-secundario {
+    background-color: var(--fondo-suave);
+    color: var(--color-texto-oscuro);
+    border: 1px solid var(--color-30-borde);
+    padding: 0.4rem 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-30-verde-claro);
+}
+
+/* Sección de Recomendaciones Propias (Derecha) */
+.inline-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.inline-form input {
+    flex: 1;
+    padding: 0.65rem;
+    border: 2px solid var(--color-30-borde);
+    border-radius: 5px;
+    font-size: 0.95rem;
+    color: var(--color-texto-oscuro);
+}
+
+.btn-agregar {
+    background-color: var(--color-30-borde);
+    color: var(--color-60-blanco);
+    border: none;
+    padding: 0 1.1rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-agregar:hover {
+    background-color: var(--color-texto-oscuro);
+}
+
+.custom-rec-list {
+    list-style: none;
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.custom-rec-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    background-color: var(--fondo-suave);
+    border-left: 4px solid var(--color-30-borde);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.btn-eliminar-rec {
+    background: none;
+    border: none;
+    color: var(--color-10-acento);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0 0.3rem;
+}
+
+/* Contenedor inferior para el botón rojo "Calcula huella" */
+.bottom-cta-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+/* 10% Color Rojo para botones específicos */
+.btn-rojo {
+    background-color: var(--color-10-acento);
+    color: var(--color-60-blanco);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-grande {
+    padding: 1rem 3rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+}
+
+.btn-rojo:hover {
+    background-color: var(--color-10-hover);
+}
+
+.btn-rojo:active {
+    transform: scale(0.98);
+}
+
+/* Estilos compartidos con conducir.html y recomendaciones.html */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--color-30-borde);
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: var(--color-60-blanco);
+    color: var(--color-texto-oscuro);
+}
+
+.resultado-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 2px dashed var(--color-30-borde);
+    background-color: var(--fondo-suave);
+    border-radius: 5px;
+    font-weight: bold;
+    display: none;
+}
+
+.rec-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 2px solid var(--color-30-borde);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    background-color: var(--color-60-blanco);
+}
+
+.rec-item.completada {
+    opacity: 0.75;
+    background-color: var(--fondo-suave);
+}
